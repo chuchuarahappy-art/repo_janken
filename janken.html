@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>じゃんけん</title>
+  <link href="https://fonts.googleapis.com/css?family=Noto+Sans+JP" rel="stylesheet" />
+  <link rel="stylesheet" href="css/janken.css">
+</head>
+
+<body>
+  <main>
+
+    <section>
+      <h1>✨じゃんけんゲーム✨</h1>
+    </section>
+
+    <section>
+      <p id="computer_hand_display">さあ、じゃんけんしよう！</p>
+    </section>
+
+    <section class="button_section">
+      <button data-hand="0">
+        <img src="images/rock.png" alt="グー">グー
+      </button>
+
+      <button data-hand="1">
+        <img src="images/scissors.png" alt="チョキ">チョキ
+      </button>
+
+      <button data-hand="2">
+        <img src="images/paper.png" alt="パー">パー
+      </button>
+    </section>
+
+    <section>
+      <p id="result_display">勝負は？？
+    </section>
+
+  </main>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+  <script>
+    // じゃんけんの手を定義（0：グー、1：チョキ、2：パー）
+    const JANKEN_HANDS = ["グー", "チョキ", "パー"];
+    const HAND_IMAGES = {
+      0: "images/rock.png",
+      1: "images/scissors.png",
+      2: "images/paper.png"
+    };
+    const RESULT_IMAGES = {
+      "あなたの勝ち": "images/win.png",
+      "あなたの負け": "images/lose.png",
+      "あいこ": "images/draw.png"
+    };
+
+    // ボタンをクリックした時の処理
+    $(".button_section button").on("click", function() {
+      const userHand = parseInt($(this).attr("data-hand"));
+
+      // 1. PCの手を乱数で決定
+      const min = 0;
+      const max = 2;
+      const pcHand = Math.floor(Math.random() * (max - min + 1) + min);
+
+      // 2. PCの出した手とその画像を画面に表示
+      $("#computer_hand_display").html(`コンピュータ：${JANKEN_HANDS[pcHand]} <img src="${HAND_IMAGES[pcHand]}" alt="${JANKEN_HANDS[pcHand]}">`);
+
+      // 3. 勝敗判定
+      let resultMessage = "";
+
+      if (userHand === pcHand) {
+        resultMessage = "あいこ";
+      } else if (
+        (userHand === 0 && pcHand === 1) ||
+        (userHand === 1 && pcHand === 2) ||
+        (userHand === 2 && pcHand === 0)
+      ) {
+        resultMessage = "あなたの勝ち";
+      } else {
+        resultMessage = "あなたの負け";
+      }
+
+      // 4. 勝敗の結果を表示 (結果に応じて１枚の画像が表示される)
+      $("#result_display").html(`${resultMessage} <img src="${RESULT_IMAGES[resultMessage]}" alt="${resultMessage}">`);
+    });
+  </script>
+</body>
+
+</html>

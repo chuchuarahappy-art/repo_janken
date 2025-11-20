@@ -1,0 +1,112 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body{
+  background-color: #fafafa;
+  font-family: sans-serif;
+}
+
+button {
+  width: 150px;
+  height: 150px;
+  font-size: 1.2em;
+  cursor:pointer;
+  background-color: #fff0f5;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding:5px;
+  overflow: hidden;
+}
+
+button:hover{
+  background-color: #fa8072;
+}
+
+main {
+  max-width: 480px;
+  height: 100vh;
+  margin: 0 auto;
+  text-align: center;
+  background-color: #fafafa;
+  border: 6px solid #e0e0e0;
+  box-shadow: none ;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 15px;
+}
+
+section {
+  height: auto;
+  min-height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 10px;
+}
+
+.button_section{
+  flex-direction: row;
+  gap: 10px;
+}
+
+button img{
+  max-width: 60%;
+  height: auto;
+  margin-top: auto;
+  margin-bottom: 5px;
+}
+
+button img{
+  max-width: 60%;
+  height: auto;
+  margin-bottom: 5px;
+}
+
+.button_section button[data-hand="0"] img {
+  max-width: 80%;
+  transform:scale(1.3);
+  margin-bottom: 5px;
+}
+
+#computer_hand_display,#result_display{
+  font-size: 1.5em;
+  font-weight: bold;
+  padding:10px;
+  color:#333;
+}
+
+#result_display{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#result_display img {
+    max-width: 350px;
+    height: 300;
+    margin-top: 10px;
+    border: 5px solid;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    border-color: #fa8072;
+}
+#computer_hand_display img {
+    max-width: 80px;
+    height: auto;
+    vertical-align: middle;
+    margin-left: 10px;
+}
+.button_section{
+  flex-direction: row;
+  gap:10px;
+}
